@@ -21,3 +21,5 @@ playwright/.cache/
 # OS / editor
 .DS_Store
 *.log
+!AGENTS.md
+!CLAUDE.md
