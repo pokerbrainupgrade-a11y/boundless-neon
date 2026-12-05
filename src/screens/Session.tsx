@@ -117,7 +117,7 @@ function IntervalSession({ session, original, week, variant, target, preStartNot
   const day = dayN.value ?? 1;
   const rotation = week === 1 ? program.tabataRotation.w1 : program.tabataRotation.w2;
   const dayObj = day >= 1 && day <= 14 ? getDay(day) : null;
-  const dayIdx = dayObj ? [1, 3, 5].indexOf(dayObj.day) : -1;
+  const dayIdx = dayObj ? [3, 5].indexOf(dayObj.day) : -1;
   const defaultMove = variant ?? (dayIdx >= 0 ? rotation[dayIdx] : rotation[0]) ?? 'bike';
   const allowedMoves = tabataMoves(c);
   const [opts, setOpts] = useState<PresetOptions>(() => ({

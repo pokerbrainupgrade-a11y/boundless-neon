@@ -50,11 +50,11 @@ test.describe('session briefs', () => {
 
   test('Schedule day page has a sticky header, prev/next, and view links', async ({ page }) => {
     await setup(page, { prenatalMode: false }, '2026-09-21');
-    await page.goto('/boundless-neon/#/schedule/1');
-    await expect(page.getByTestId('day-preview')).toContainText('Day 01');
+    await page.goto('/boundless-neon/#/schedule/3');
+    await expect(page.getByTestId('day-preview')).toContainText('Day 03');
     await page.getByTestId('day-preview').locator('[data-session="A"]').getByTestId('view-brief').click();
     await expect(page.getByTestId('brief-page')).toBeVisible();
-    await expect(page.getByTestId('brief-list')).toContainText('Bike');
+    await expect(page.getByTestId('brief-list')).toContainText('Kettlebell swings');
     await page.getByTestId('brief-close').click();
     await expect(page.getByTestId('day-preview')).toBeVisible();
   });

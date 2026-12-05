@@ -158,7 +158,7 @@ export const Program = z.object({
   sevenMinutePrenatal: z.array(z.object({ id: z.string(), name: z.string(), cue: z.string(), drawingId: z.string() })),
   superSlowPatterns: z.array(SuperSlowPattern).length(4),
   tabataMovements: z.array(TabataMovement),
-  tabataRotation: z.object({ w1: z.array(z.string()).length(3), w2: z.array(z.string()).length(3) }),
+  tabataRotation: z.object({ w1: z.array(z.string()).length(2), w2: z.array(z.string()).length(2) }),
   rules: z.object({
     standingProtocols: z.array(z.object({ id: z.string(), name: z.string(), dose: z.string(), frequency: z.string() })),
     phoenixAdjustments: z.array(Rule),

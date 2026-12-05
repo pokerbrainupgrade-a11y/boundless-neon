@@ -10,8 +10,8 @@
       "n": 1,
       "week": 1,
       "day": 1,
-      "load": "High",
-      "timeEstimate": "40–45 min",
+      "load": "Moderate",
+      "timeEstimate": "55–70 min",
       "foundation": "A",
       "foundationMode": "full",
       "am": [
@@ -29,11 +29,17 @@
           "note": "full session"
         },
         {
-          "id": "A",
-          "variant": "bike"
+          "id": "F",
+          "note": "push / pull / squat / hinge"
         }
       ],
-      "pm": []
+      "pm": [
+        {
+          "id": "coldImmersion",
+          "optional": true,
+          "note": "optional slot, 6h+ after lifting"
+        }
+      ]
     },
     {
       "n": 2,
@@ -234,8 +240,8 @@
       "n": 8,
       "week": 2,
       "day": 1,
-      "load": "High",
-      "timeEstimate": "40–45 min",
+      "load": "Moderate",
+      "timeEstimate": "55–70 min",
       "foundation": "A",
       "foundationMode": "full",
       "am": [
@@ -248,16 +254,22 @@
       ],
       "main": [
         {
-          "id": "A",
-          "variant": "burpees"
-        },
-        {
           "id": "B",
           "variant": "seqA",
           "note": "full session"
+        },
+        {
+          "id": "F",
+          "note": "push / pull / squat / hinge"
         }
       ],
-      "pm": []
+      "pm": [
+        {
+          "id": "coldImmersion",
+          "optional": true,
+          "note": "optional slot, 6h+ after lifting"
+        }
+      ]
     },
     {
       "n": 9,
@@ -497,7 +509,7 @@
         }
       ],
       "ch10System": "2. Muscular endurance + aerobic capacity",
-      "dose": "The book cites studies using 2 to 4 Tabatas per week and recommends 2. This plan runs 3 per week, the high end but inside the studied range."
+      "dose": "The book cites studies using 2 to 4 Tabatas per week and recommends 2. This plan runs 2 per week."
     },
     "B": {
       "id": "B",
@@ -649,7 +661,7 @@
         }
       ],
       "ch10System": "3. Strength-to-muscle-mass ratio",
-      "dose": "2 per week at most; 1 is enough if every set reaches true failure."
+      "dose": "2 per week at most; 1 is enough if every set reaches true failure. This plan runs 2 per week (D1 and D4), 3+ days apart."
     },
     "G": {
       "id": "G",
@@ -1371,7 +1383,7 @@
       }
     ],
     "day7": "Day 7 is applied, not trained. Carry the patterns into real activity: kneeling decompression and integrated hinges for yard or house work, decompression breathing while playing with the kids, posture awareness during sport.",
-    "asWarmup": "On Tabata, sprint, and 5x4 days, Foundation replaces the first 10 min of the 10 to 15 min warm-up; finish with 3 to 5 min building toward working intensity. Before super-slow (D4, Seq B), integrated hinges and the Founder prime the hinge pattern for the lower-pull lift."
+    "asWarmup": "On Tabata, sprint, and 5x4 days, Foundation replaces the first 10 min of the 10 to 15 min warm-up; finish with 3 to 5 min building toward working intensity. Before super-slow, Foundation runs first: on D1 the full Seq A session, on D4 Seq B, where integrated hinges and the Founder prime the hinge pattern for the lower-pull lift."
   },
   "mobilityStations": [
     {
@@ -1800,12 +1812,10 @@
   ],
   "tabataRotation": {
     "w1": [
-      "bike",
       "kbSwings",
       "rower"
     ],
     "w2": [
-      "burpees",
       "treadmill",
       "mtnClimbers"
     ]
@@ -1938,13 +1948,13 @@
         "system": "2. Muscular endurance + aerobic capacity",
         "dose": "Tabata, 8 rounds of 20 s on / 10 s off. 2 per week recommended; studies use 2 to 4.",
         "coveredBy": "A. Tabata",
-        "w1w2": "W1: 3 | W2: 3. High end of studied range"
+        "w1w2": "W1: 2 | W2: 2. Meets the recommended dose"
       },
       {
         "system": "3. Strength-to-muscle-mass ratio",
         "dose": "2 to 4 strength sessions per week: 1 to 2 slow and heavy, 1 to 2 explosive bodyweight or low-load.",
         "coveredBy": "F. Super-slow, C. 7-Minute",
-        "w1w2": "W1: 1 + 1 | W2: 1 + 1. Meets floor (2/wk)"
+        "w1w2": "W1: 2 + 1 | W2: 2 + 1. Meets dose (3/wk)"
       },
       {
         "system": "4. Mitochondrial density",
@@ -1969,9 +1979,9 @@
       "text": "Ch. 10 cites data suggesting that more than 3 hard lifting sessions or more than 130 min of hard lifting per week, or more than 75 min of vigorous cardio per week, may be linked to higher mortality. The floor it sets: at least 20 min of structured exercise per day on top of low-intensity movement through the day, with 20 to 30 min of the weekly total at vigorous intensity.",
       "rows": [
         {
-          "item": "Tabata work: 8 × 20 s × 3 sessions",
-          "w1": "8 min",
-          "w2": "8 min",
+          "item": "Tabata work: 8 × 20 s × 2 sessions",
+          "w1": "5.3 min",
+          "w2": "5.3 min",
           "ceiling": ""
         },
         {
@@ -1988,14 +1998,14 @@
         },
         {
           "item": "Total vigorous cardio",
-          "w1": "24–31 min",
-          "w2": "42–49 min",
+          "w1": "22–29 min",
+          "w2": "39–46 min",
           "ceiling": "75 min/wk"
         },
         {
           "item": "Hard lifting sessions",
-          "w1": "1 (super-slow)",
-          "w2": "1 (super-slow)",
+          "w1": "2 (super-slow)",
+          "w2": "2 (super-slow)",
           "ceiling": "3/wk or 130 min"
         }
       ]
