@@ -38,6 +38,8 @@ describe('main effort line', () => {
     expect(mainEffort(6, PN)).toBe('Easy Aerobic · 20 min');
     expect(mainEffort(12, PN)).toBe('Tabata · Bike'); // mountain climbers are off-limits; first allowed move
     expect(mainEffort(14, PN)).toBe('Stamina · 45–60 min');
+    expect(mainEffort(9)).toBe('7-Minute Workout ×2–3, explosive swaps');
+    expect(mainEffort(9, PN)).toBe('7-Minute Workout ×2–3');
     // the icon follows the swapped movement, not the scheduled one
     expect(mainEffortParts(3, PN).find((p) => p.id === 'A')?.variant).toBe('bike');
   });

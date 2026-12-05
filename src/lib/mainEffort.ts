@@ -40,7 +40,8 @@ function staminaDetail(r: SessionRef, c: PrenatalContext): string | undefined {
 /** Display name and how the detail joins it. Anything not listed uses the session's short name and its note. */
 const LABEL: Record<string, { label: string; sep: string; detail: (r: SessionRef, c: PrenatalContext) => string | undefined }> = {
   A: { label: 'Tabata', sep: ' · ', detail: tabataDetail },
-  C: { label: '7-Minute Workout', sep: ' ', detail: (r) => r.note },
+  // Prenatal Mode never runs the explosive swaps, so the line drops that note.
+  C: { label: '7-Minute Workout', sep: ' ', detail: (r, c) => (c.on ? r.note?.replace(/,\s*explosive swaps/, '') : r.note) },
   E: { label: 'Metabolic Mobility', sep: ' ', detail: () => undefined },
   F: { label: 'Super-Slow Strength', sep: ' · ', detail: (r) => r.note },
   G: { label: 'Sprints', sep: ' ', detail: () => undefined },
