@@ -204,13 +204,21 @@ table.tbl th, table.tbl td { text-align: left; padding: 6px 4px; border-bottom: 
 table.tbl th { color: var(--muted); font-weight: 600; }
 
 /* Schedule grid */
-.sched { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sched { display: flex; flex-direction: column; gap: 18px; }
 .sched .col { display: flex; flex-direction: column; gap: 8px; }
-.daycell { display: flex; flex-direction: column; gap: 2px; min-height: 72px; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--surface-2); text-align: left; color: var(--text); cursor: pointer; }
+.daycell { display: flex; flex-direction: column; gap: 4px; min-height: 72px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--surface-2); text-align: left; color: var(--text); cursor: pointer; }
 .daycell.today { border-color: var(--pink); box-shadow: var(--glow-pink); }
 .daycell.past { opacity: 0.7; }
-.daycell .d { font-family: var(--font-display); font-size: 0.8rem; }
-.daycell .s { font-size: 0.7rem; color: var(--muted); line-height: 1.3; }
+.daycell .d { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.04em; line-height: 1.1; }
+.daycell .me { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.daycell .me-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.daycell .me .icon { color: var(--cyan); }
+.daycell .s { font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+.daycell .logged { color: var(--lime); }
+
+/* Equipment icons: sit on the text line, follow the text colour */
+.icon { display: inline-block; flex: none; vertical-align: -5px; }
+.glue { white-space: nowrap; }
 
 /* Pose */
 .pose { color: var(--cyan); display: block; }

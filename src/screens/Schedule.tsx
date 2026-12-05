@@ -5,6 +5,8 @@ import { block, dayN, dateOfDay, setStartDate, shiftRemaining, startBlock, block
 import { resolveSession } from '@/lib/prenatal';
 import { ctx } from '@/lib/store';
 import { fmtShortDate } from '@/lib/time';
+import { mainEffort, mainEffortParts, isRecoveryDay } from '@/lib/mainEffort';
+import { Icon, iconFor } from '@/components/icons';
 
 function letters(n: number): string {
   const d = getDay(n);
@@ -33,12 +35,26 @@ export function Schedule() {
     const done = logsFor(n).filter((l) => l.completed).length;
     const isToday = cur === n;
     const past = cur !== null && n < cur;
+    const c = ctx.value;
+    const parts = mainEffortParts(n, c);
     return (
-      <button type="button" key={n} class={`daycell ${isToday ? 'today' : ''} ${past ? 'past' : ''}`} onClick={() => navigate(`/schedule/${n}`)} data-testid={`day-${n}`} aria-label={`Day ${n}`}>
-        <div class="row between"><span class="d">D{String(d.day).padStart(2, '0')}</span><span class={`chip ${cls}`} style="font-size:0.55rem;padding:1px 6px">{d.load.split(' ')[0]}</span></div>
-        <span class="s">{b ? fmtShortDate(dateOfDay(n)!) : `Day ${n}`}</span>
-        <span class="s">{letters(n)}</span>
-        {done > 0 && <span class="s" style="color:var(--lime)">{done} logged</span>}
+      <button type="button" key={n} class={`daycell ${isToday ? 'today' : ''} ${past ? 'past' : ''}`} onClick={() => navigate(`/schedule/${n}`)} data-testid={`day-${n}`} data-state={isToday ? 'current' : past ? 'done' : 'upcoming'} aria-label={`Day ${n}`}>
+        <div class="row between">
+          <span class="d">Day {String(n).padStart(2, '0')}</span>
+          <span class="row" style="gap:8px"><span class="s">{b ? fmtShortDate(dateOfDay(n)!) : `W${d.week} D${d.day}`}</span><span class={`chip ${cls}`}>{d.load.split(' ')[0]}</span></span>
+        </div>
+        <div class="me" data-testid="main-effort">
+          <span class="me-label">Main Effort: </span>
+          {parts.length === 0
+            ? <span class="glue"><Icon name="recovery" /> {mainEffort(n, c)}</span>
+            : parts.map((p, i) => {
+                // The icon is glued to the word after it so a line break can never strand it.
+                const lead = i === 0 && isRecoveryDay(n) ? 'Recovery' : p.text.split(' ')[0]!;
+                const rest = i === 0 && isRecoveryDay(n) ? ` · ${p.text}` : p.text.slice(lead.length);
+                return <span key={i}>{i > 0 ? ' + ' : ''}<span class="glue"><Icon name={iconFor(p.id, p.variant)} /> {lead}</span>{rest}</span>;
+              })}
+        </div>
+        <span class="s">{letters(n)} · {d.timeEstimate}{done > 0 && <span class="logged"> · {done} logged</span>}</span>
       </button>
     );
   };
@@ -47,9 +63,10 @@ export function Schedule() {
     <main class="screen">
       <div class="section-h"><h1>Schedule</h1></div>
       {b && <div class="muted small">{blockLabel(b.n)} · starts {b.startDate}{b.shift ? ` · shifted +${b.shift}` : ''}</div>}
+      <p class="muted small" style="margin:0">Tap a day to see every session and its moves.</p>
       <div class="sched">
-        <div class="col"><h2>Week 1</h2>{[1, 2, 3, 4, 5, 6, 7].map(cell)}</div>
-        <div class="col"><h2>Week 2</h2>{[8, 9, 10, 11, 12, 13, 14].map(cell)}</div>
+        <div class="col" data-testid="week-1"><h2>Week 1</h2>{[1, 2, 3, 4, 5, 6, 7].map(cell)}</div>
+        <div class="col" data-testid="week-2"><h2>Week 2</h2>{[8, 9, 10, 11, 12, 13, 14].map(cell)}</div>
       </div>
 
       <div class="card stack">
