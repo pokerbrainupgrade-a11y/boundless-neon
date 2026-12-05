@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { db, type BoundlessDB } from './db';
 import { SettingsSchema } from './settings';
+import { SuppItem, SuppLogSchema, SuppMeta } from '@/data/suppSchema';
 
 const BlockSchema = z.object({
   id: z.number().optional(),
@@ -43,17 +44,25 @@ export const ExportSchema = z.object({
   logs: z.array(LogSchema),
   habits: z.array(HabitSchema),
   vitals: z.array(VitalSchema),
+  /** Supplement list and check-offs. Optional so backups from before the tracker still import. */
+  suppItems: z.array(SuppItem).optional(),
+  suppLogs: z.array(SuppLogSchema).optional(),
+  suppMeta: SuppMeta.nullable().optional(),
 });
 export type ExportFile = z.infer<typeof ExportSchema>;
 
 export async function buildExport(d: BoundlessDB = db): Promise<ExportFile> {
-  const [blocks, logs, habits, vitals, settingsRow] = await Promise.all([
+  const [blocks, logs, habits, vitals, settingsRow, suppItems, suppLogs, suppMetaRow] = await Promise.all([
     d.blocks.toArray(),
     d.logs.toArray(),
     d.habits.toArray(),
     d.vitals.toArray(),
     d.kv.get('settings'),
+    d.suppItems.toArray(),
+    d.suppLogs.toArray(),
+    d.kv.get('suppMeta'),
   ]);
+  const meta = SuppMeta.safeParse(suppMetaRow?.value);
   return {
     app: 'boundless-neon',
     schemaVersion: 1,
@@ -63,6 +72,9 @@ export async function buildExport(d: BoundlessDB = db): Promise<ExportFile> {
     logs,
     habits,
     vitals,
+    suppItems,
+    suppLogs,
+    suppMeta: meta.success ? meta.data : null,
   };
 }
 
@@ -83,7 +95,7 @@ export function parseImport(text: string): { ok: true; data: ExportFile } | { ok
 }
 
 export async function applyImport(data: ExportFile, mode: 'merge' | 'replace', d: BoundlessDB = db): Promise<void> {
-  await d.transaction('rw', [d.blocks, d.logs, d.habits, d.vitals, d.kv], async () => {
+  await d.transaction('rw', [d.blocks, d.logs, d.habits, d.vitals, d.kv, d.suppItems, d.suppLogs], async () => {
     if (mode === 'replace') {
       await Promise.all([d.blocks.clear(), d.logs.clear(), d.habits.clear(), d.vitals.clear()]);
       await d.blocks.bulkAdd(data.blocks);
@@ -91,6 +103,12 @@ export async function applyImport(data: ExportFile, mode: 'merge' | 'replace', d
       await d.habits.bulkAdd(data.habits);
       await d.vitals.bulkAdd(data.vitals);
       if (data.settings) await d.kv.put({ key: 'settings', value: SettingsSchema.parse(data.settings) });
+      if (data.suppItems) {
+        await Promise.all([d.suppItems.clear(), d.suppLogs.clear()]);
+        await d.suppItems.bulkAdd(data.suppItems);
+        await d.suppLogs.bulkAdd(data.suppLogs ?? []);
+        if (data.suppMeta) await d.kv.put({ key: 'suppMeta', value: data.suppMeta });
+      }
     } else {
       await d.blocks.bulkPut(data.blocks);
       await d.logs.bulkPut(data.logs);
@@ -104,6 +122,14 @@ export async function applyImport(data: ExportFile, mode: 'merge' | 'replace', d
       // settings: keep local unless missing
       const local = await d.kv.get('settings');
       if (!local && data.settings) await d.kv.put({ key: 'settings', value: SettingsSchema.parse(data.settings) });
+      // supplements: items by id; check-offs are unique by date + item
+      if (data.suppItems) await d.suppItems.bulkPut(data.suppItems);
+      for (const l of data.suppLogs ?? []) {
+        const existing = await d.suppLogs.where('[date+itemId]').equals([l.date, l.itemId]).first();
+        if (existing) await d.suppLogs.update(existing.id!, { ...l, id: existing.id });
+        else await d.suppLogs.add({ ...l, id: undefined });
+      }
+      if (data.suppMeta && !(await d.kv.get('suppMeta'))) await d.kv.put({ key: 'suppMeta', value: data.suppMeta });
     }
   });
 }

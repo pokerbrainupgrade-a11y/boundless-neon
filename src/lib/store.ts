@@ -3,6 +3,7 @@ import { db, requestPersistentStorage, type Block, type SessionLog, type HabitLo
 import { settings, loadSettings } from './settings';
 import { phxDate, phxHour, dayIndex, dateForDay } from './time';
 import { prenatalContext } from './prenatal';
+import { reloadSupps } from './suppStore';
 
 export const todayYmd = signal(phxDate());
 export const block = signal<Block | null>(null);
@@ -44,6 +45,7 @@ export async function boot(): Promise<void> {
   await loadSettings();
   await reloadBlocks();
   await reloadLogs();
+  await reloadSupps();
   persisted.value = await requestPersistentStorage();
   booted.value = true;
 }

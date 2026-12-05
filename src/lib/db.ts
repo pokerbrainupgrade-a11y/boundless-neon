@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
+import type { SuppItem, SuppLog } from '@/data/suppSchema';
 
 export interface Block {
   id?: number;
@@ -68,6 +69,9 @@ export class BoundlessDB extends Dexie {
   habits!: EntityTable<HabitLog, 'id'>;
   vitals!: EntityTable<Vital, 'id'>;
   kv!: EntityTable<KV, 'key'>;
+  /** Supplement list and per-day check-offs. */
+  suppItems!: EntityTable<SuppItem, 'id'>;
+  suppLogs!: EntityTable<SuppLog, 'id'>;
 
   constructor(name = 'boundless-neon') {
     super(name);
@@ -77,6 +81,10 @@ export class BoundlessDB extends Dexie {
       habits: '++id, blockId, date, habitId, [blockId+date], [date+habitId]',
       vitals: '++id, &date',
       kv: '&key',
+    });
+    this.version(2).stores({
+      suppItems: '&id, block, order',
+      suppLogs: '++id, date, itemId, &[date+itemId]',
     });
   }
 }

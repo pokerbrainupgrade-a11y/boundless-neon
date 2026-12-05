@@ -133,14 +133,14 @@ textarea.input { min-height: 88px; resize: vertical; }
 /* Tab bar */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, 1fr);
   height: calc(var(--tabbar-h) + var(--safe-bottom)); padding-bottom: var(--safe-bottom);
   background: var(--tabbar-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--surface-2);
 }
 .tabbar a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  text-decoration: none; color: var(--muted); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; min-height: var(--tap);
+  text-decoration: none; color: var(--muted); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; min-height: var(--tap);
 }
 .tabbar a svg { width: 24px; height: 24px; }
 .tabbar a.on { color: var(--cyan); }
@@ -254,3 +254,17 @@ details.ex > summary { list-style: none; cursor: pointer; display: flex; align-i
 details.ex > summary::-webkit-details-marker { display: none; }
 details.ex > summary::after { content: '+'; margin-left: auto; color: var(--cyan); font-weight: 700; font-size: 1.2rem; }
 details.ex[open] > summary::after { content: '−'; }
+
+/* Supplements */
+.supp-row { border-top: 1px solid var(--surface-2); padding-top: 6px; }
+.supp-row:first-of-type { border-top: 0; }
+.supp-row[data-state='off'] { opacity: 0.55; }
+.supp-row[data-state='off'] .supp-name { text-decoration: line-through; }
+.supp-name { font-weight: 600; }
+.supp-dose { color: var(--muted); }
+.supp-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.78rem; color: var(--muted); padding-left: 44px; }
+.supp-meta .chip { font-size: 0.62rem; padding: 1px 8px; }
+.supp-more { padding-left: 44px; }
+.supp-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); display: inline-block; }
+.supp-dot.done { background: var(--lime); border-color: var(--lime); }
+.today-supps { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; color: var(--text); }

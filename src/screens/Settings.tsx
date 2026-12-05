@@ -3,6 +3,7 @@ import { navigate } from '@/router';
 import { settings, updateSettings, hrMax, loadSettings } from '@/lib/settings';
 import { block, ctx, todayYmd, persisted, setStartDate, reloadBlocks, reloadLogs, blockLabel } from '@/lib/store';
 import { gestationalWeek, trimesterForWeek } from '@/lib/prenatal';
+import { reloadSupps } from '@/lib/suppStore';
 import { buildExport, exportFilename, parseImport, applyImport, type ExportFile } from '@/lib/exportImport';
 import { recordCounts, db, requestPersistentStorage } from '@/lib/db';
 import { HEALTH_GUIDE } from '@/data/healthGuide';
@@ -68,6 +69,7 @@ export function Settings() {
     await loadSettings();
     await reloadBlocks();
     await reloadLogs();
+    await reloadSupps();
     setPending(null);
     setMsg(`Imported (${mode}): ${pending.logs.length} sessions, ${pending.blocks.length} seasons.`);
   };

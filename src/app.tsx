@@ -5,6 +5,7 @@ import { Schedule } from '@/screens/Schedule';
 import { Library } from '@/screens/Library';
 import { Journal } from '@/screens/Journal';
 import { Progress } from '@/screens/Progress';
+import { Supps } from '@/screens/Supps';
 import { Settings } from '@/screens/Settings';
 import { DevPoses } from '@/screens/DevPoses';
 import { Session } from '@/screens/Session';
@@ -24,6 +25,7 @@ export function App() {
     case 'schedule': if (r.parts[1]) { screen = <DayPage />; tabs = false; } else screen = <Schedule />; break;
     case 'brief': screen = <Brief />; tabs = false; break;
     case 'moves': screen = <Library />; if (r.parts[1] && r.parts[1] !== 'prenatal' && r.parts[1] !== 'reference') tabs = false; break;
+    case 'supps': screen = <Supps />; break;
     case 'journal': screen = <Journal />; break;
     case 'progress': screen = <Progress />; break;
     case 'settings': screen = <Settings />; break;

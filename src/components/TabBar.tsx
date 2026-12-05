@@ -4,6 +4,7 @@ const tabs: { id: string; label: string; icon: string }[] = [
   { id: 'today', label: 'TODAY', icon: 'M4 5h16v14H4z M4 9h16 M8 3v4 M16 3v4' },
   { id: 'schedule', label: 'SCHEDULE', icon: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z' },
   { id: 'moves', label: 'MOVES', icon: 'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M12 7v6 M12 13l-4 6 M12 13l4 6 M6 10l6-1 6 1' },
+  { id: 'supps', label: 'SUPPS', icon: 'M4.5 12.5l8-8a4.95 4.95 0 0 1 7 7l-8 8a4.95 4.95 0 0 1-7-7 M8.5 8.5l7 7' },
   { id: 'journal', label: 'JOURNAL', icon: 'M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4' },
   { id: 'progress', label: 'PROGRESS', icon: 'M4 20h16 M6 16l4-5 4 3 5-7' },
 ];

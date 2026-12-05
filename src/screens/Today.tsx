@@ -6,6 +6,7 @@ import { settings } from '@/lib/settings';
 import { fmtDate, daysBetween, likelyHotOutside } from '@/lib/time';
 import { overrideData } from '@/lib/prenatal';
 import { SessionRow } from '@/components/SessionRow';
+import { SuppsTodayCard } from '@/components/SuppsTodayCard';
 import { Squiggle, Zigzag, Triangle } from '@/components/Memphis';
 
 function LoadChip({ load }: { load: string }) {
@@ -109,6 +110,8 @@ export function Today() {
         <div class="row between"><h3>COOL-DOWN</h3><span class="chip chip-muted">PM · recovery</span></div>
         {day.pm.length ? day.pm.map((r, i) => <SessionRow key={i} r={r} day={n!} slot="pm" />) : <div class="muted small">Nothing scheduled. Post-meal walk and evening breaths.</div>}
       </section>
+
+      <SuppsTodayCard />
 
       <section class="card stack" data-testid="habits">
         <h3>DAILY HABITS</h3>

@@ -63,3 +63,33 @@ describe('export → wipe → import round-trip', () => {
     expect(exportFilename(new Date('2026-09-16T20:00:00Z'))).toBe('boundless-neon-backup-2026-09-16.json');
   });
 });
+
+/** Failure this catches: the supplement list or its check-offs missing from the backup, or old backups failing to import. */
+describe('backup carries the supplement list', () => {
+  it('round-trips items, check-offs and the block rules; merge does not duplicate', async () => {
+    const { SEED } = await import('./suppFixture');
+    const d = new BoundlessDB('test-supps');
+    await seed(d);
+    await d.suppItems.bulkAdd(SEED.items);
+    await d.suppLogs.bulkAdd([{ date: '2026-12-05', itemId: 'iron', taken: true, takenAt: '2026-12-05T21:30:00Z' }]);
+    await d.kv.put({ key: 'suppMeta', value: { title: SEED.title, notes: SEED.notes, blocks: SEED.blocks } });
+    const snap = await buildExport(d);
+    expect(snap.suppItems).toHaveLength(SEED.items.length);
+    expect(snap.suppMeta?.blocks).toHaveLength(4);
+
+    await Promise.all([d.suppItems.clear(), d.suppLogs.clear(), d.kv.delete('suppMeta')]);
+    const parsed = parseImport(JSON.stringify(snap));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    await applyImport(parsed.data, 'replace', d);
+    expect(await d.suppItems.count()).toBe(SEED.items.length);
+    expect(await d.suppLogs.count()).toBe(1);
+    await applyImport(parsed.data, 'merge', d);
+    expect(await d.suppLogs.count()).toBe(1);
+  });
+
+  it('still imports a backup made before the tracker existed', () => {
+    const r = parseImport(JSON.stringify({ app: 'boundless-neon', schemaVersion: 1, exportedAt: 'x', blocks: [], logs: [], habits: [], vitals: [] }));
+    expect(r.ok).toBe(true);
+  });
+});
