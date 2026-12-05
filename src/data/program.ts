@@ -1,4 +1,6 @@
+import { signal } from '@preact/signals';
 import raw from './program.json';
+import type { SessionRef } from './schema';
 import { Program as ProgramSchema, type Program, type Session, type Day, type FoundationExercise } from './schema';
 
 export const program: Program = ProgramSchema.parse(raw);
@@ -9,10 +11,61 @@ export function getSession(id: string): Session {
   return s;
 }
 
+/** The program is a 14-day cycle; a plan repeats it from the season start to the due date. */
+export const CYCLE_DAYS = 14;
+/** The last 28 days of a pregnancy plan run lighter. */
+export const TAPER_DAYS = 28;
+/** High-intensity sessions that become easy aerobic work in the taper. */
+const TAPER_SWAP = new Set(['A', 'G', 'H']);
+
+/**
+ * Plan length in days. 14 (one cycle) until a due date is set; then the season runs to the due date.
+ * Set by the store from the season start and the due date; a signal so screens follow it.
+ */
+export const planLength = signal(CYCLE_DAYS);
+
+export function setPlanLength(days: number): void {
+  const n = Math.max(CYCLE_DAYS, Math.floor(days));
+  if (n !== planLength.peek()) planLength.value = n;
+}
+
+/** First day of the taper: the start of the plan week holding the 28th-to-last day, so whole weeks taper. */
+export function taperStart(len = planLength.value): number {
+  return (Math.ceil((len - TAPER_DAYS + 1) / 7) - 1) * 7 + 1;
+}
+
+/** Day n is in the taper (the last 4 weeks, rounded out to whole plan weeks) of a plan longer than six weeks. */
+export function isTaperDay(n: number, len = planLength.value): boolean {
+  return len > 42 && n >= taperStart(len);
+}
+
+/** 1-based week of the plan (calendar-style: days 1–7 are week 1). */
+export function planWeek(n: number): number {
+  return Math.ceil(n / 7);
+}
+
+function taper(d: Day, n: number): Day {
+  const swap = (r: SessionRef): SessionRef => (TAPER_SWAP.has(r.id) ? { id: 'easyAerobic', note: 'taper' } : r);
+  const swapped = d.main.some((r) => TAPER_SWAP.has(r.id));
+  return {
+    ...d,
+    n,
+    load: d.load === 'High' ? 'Moderate' : d.load,
+    main: d.main.map(swap),
+    timeEstimate: swapped ? '35–50 min' : d.timeEstimate,
+  };
+}
+
+/**
+ * Program day n of the plan: the cycle day it maps to (Day 15 = cycle Day 1), with the taper applied
+ * in the last 28 days. `week` and `day` stay cycle values (week 1 | 2), which the session screens use.
+ */
 export function getDay(n: number): Day {
-  const d = program.days[n - 1];
-  if (!d) throw new Error(`Unknown day ${n}`);
-  return d;
+  if (!Number.isInteger(n) || n < 1) throw new Error(`Unknown day ${n}`);
+  const base = program.days[(n - 1) % CYCLE_DAYS];
+  if (!base) throw new Error(`Unknown day ${n}`);
+  const d = n === base.n ? base : { ...base, n };
+  return isTaperDay(n) ? taper(d, n) : d;
 }
 
 export const foundationExercises: Record<string, FoundationExercise> = Object.fromEntries(

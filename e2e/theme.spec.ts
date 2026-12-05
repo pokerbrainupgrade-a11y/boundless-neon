@@ -13,7 +13,7 @@ test('Light mode switches the whole app and persists across reloads', async ({ p
   expect(lightBg).toBe('rgb(247, 243, 255)');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F7F3FF');
   // every screen picks up the light tokens
-  for (const path of ['today', 'schedule', 'moves', 'journal', 'progress', 'brief/A?day=1&slot=main', 'session/A?day=1&slot=main']) {
+  for (const path of ['today', 'schedule', 'moves', 'journal', 'progress', 'brief/A?day=3&slot=main', 'session/A?day=3&slot=main']) {
     await page.goto(`/boundless-neon/#/${path}`);
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), path).toBe('rgb(247, 243, 255)');
     expect(await page.evaluate(() => getComputedStyle(document.body).color), path).toBe('rgb(27, 16, 48)');

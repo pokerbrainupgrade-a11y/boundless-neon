@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { route, navigate } from '@/router';
-import { program, foundationExercises, sevenMinuteMoves } from '@/data/program';
+import { program, foundationExercises, sevenMinuteMoves, getDay, planLength } from '@/data/program';
 import type { Session, FoundationExercise, Override } from '@/data/schema';
 import { ctx } from '@/lib/store';
 import { allOverridesFor, overrideApplies, overrideIsSoft, overrideData } from '@/lib/prenatal';
@@ -32,14 +32,14 @@ function OverrideRows({ ovs }: { ovs: Override[] }) {
 /** Where a session is scheduled: today's slot if it runs today, else its first scheduled day. */
 function scheduledTarget(id: string): BriefTarget {
   const today = dayN.value;
-  const days = today !== null && today >= 1 && today <= 14 ? [program.days[today - 1]!, ...program.days] : program.days;
+  const days = today !== null && today >= 1 && today <= planLength.value ? [getDay(today), ...program.days] : program.days;
   for (const d of days) {
     for (const slot of ['am', 'main', 'pm'] as const) {
       const ref = d[slot].find((r) => r.id === id);
       if (ref) return { sessionId: id, day: d.n, slot, variant: ref.variant };
     }
   }
-  return { sessionId: id, day: today && today >= 1 && today <= 14 ? today : 1, slot: 'habit' };
+  return { sessionId: id, day: today && today >= 1 && today <= planLength.value ? today : 1, slot: 'habit' };
 }
 
 function SessionDetail({ s }: { s: Session }) {

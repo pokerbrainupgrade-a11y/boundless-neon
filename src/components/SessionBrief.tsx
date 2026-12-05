@@ -1,4 +1,4 @@
-import { program, getDay, foundationSequence, sevenMinuteMoves } from '@/data/program';
+import { program, getDay, foundationSequence, sevenMinuteMoves, planLength } from '@/data/program';
 import type { FoundationExercise, Session } from '@/data/schema';
 import { resolveSession, overrideData, overridesFor } from '@/lib/prenatal';
 import { sevenMinuteSequence, tabataMoves, superSlowOptions } from '@/lib/presets';
@@ -18,7 +18,7 @@ export function resolveBrief(t: BriefTarget) {
   const c = ctx.value;
   const res = resolveSession(t.sessionId, c);
   const original = program.sessions[t.sessionId];
-  const dayObj = t.day >= 1 && t.day <= 14 ? getDay(t.day) : getDay(1);
+  const dayObj = t.day >= 1 && t.day <= planLength.value ? getDay(t.day) : getDay(1);
   return { res, original, dayObj, week: dayObj.week, ctx: c };
 }
 
@@ -51,7 +51,7 @@ function WhatYoullDo({ session, original, t, week }: { session: Session; origina
   const c = ctx.value;
   const preset = session.timerPreset;
   if (preset === 'foundation') {
-    const dayObj = t.day >= 1 && t.day <= 14 ? getDay(t.day) : getDay(1);
+    const dayObj = t.day >= 1 && t.day <= planLength.value ? getDay(t.day) : getDay(1);
     const v = t.variant === 'seqA' || t.variant === 'seqB' || t.variant === 'applied' ? t.variant : dayObj.foundation === 'A' ? 'seqA' : dayObj.foundation === 'B' ? 'seqB' : 'applied';
     if (v === 'applied') return <section class="stack"><h2>Applied day</h2><div class="card">{program.foundation.day7}</div></section>;
     const seq = foundationSequence(v === 'seqA' ? 'A' : 'B');

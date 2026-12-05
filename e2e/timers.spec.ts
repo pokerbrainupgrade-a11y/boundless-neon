@@ -5,7 +5,7 @@ const OFF = { prenatalMode: false, clearanceDate: null, age: 34, leadInSec: 10 }
 
 interface Case { name: string; url: string; segments: number; totalMs: number; prenatal?: boolean }
 const cases: Case[] = [
-  { name: 'Tabata', url: '/boundless-neon/#/session/A?day=1&slot=main&variant=bike', segments: 17, totalMs: 250_000 },
+  { name: 'Tabata', url: '/boundless-neon/#/session/A?day=3&slot=main&variant=bike', segments: 17, totalMs: 250_000 },
   { name: '5x4 VO2 max', url: '/boundless-neon/#/session/H?day=13&slot=main', segments: 11, totalMs: 2_410_000 },
   { name: 'Sprints G1', url: '/boundless-neon/#/session/G?day=6&slot=main', segments: 9, totalMs: 1_090_000 },
   { name: '7-Minute (2 rounds)', url: '/boundless-neon/#/session/C?day=2&slot=main', segments: 48, totalMs: 960_000 },
@@ -40,7 +40,7 @@ test.describe('timer presets (mocked clock)', () => {
 
   test('Tabata runs to completion under a mocked clock and logs per-round reps', async ({ page }) => {
     await page.clock.install({ time: new Date('2026-09-21T14:00:00-07:00') });
-    await page.goto('/boundless-neon/#/session/A?day=1&slot=main&variant=bike');
+    await page.goto('/boundless-neon/#/session/A?day=3&slot=main&variant=bike');
     const timer = page.getByTestId('timer');
     await page.getByTestId('start').click();
     await expect(timer).toHaveAttribute('data-status', 'running');

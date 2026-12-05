@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { navigate } from '@/router';
-import { program, getDay } from '@/data/program';
+import { program, getDay, planLength, isTaperDay } from '@/data/program';
 import { block, dayN, todayYmd, ctx, startBlock, habitDone, toggleHabit, logs, blockLabel, dayLabel, dateOfDay, vitals, saveVital } from '@/lib/store';
 import { settings } from '@/lib/settings';
 import { fmtDate, daysBetween, likelyHotOutside } from '@/lib/time';
@@ -61,7 +61,7 @@ export function Today() {
       </main>
     );
   }
-  if (n !== null && n > 14) {
+  if (n !== null && n > planLength.value) {
     return (
       <main class="screen grid-bg">
         <Header />
@@ -87,6 +87,7 @@ export function Today() {
         <span class="chip chip-outline">Week {day.week}</span>
         <LoadChip load={day.load} />
         <PrenatalChip />
+        {isTaperDay(n!) && <span class="chip chip-cyan" data-testid="taper-chip">TAPER</span>}
       </div>
       <div class="muted small">{fmtDate(dateOfDay(n!)!)} · about {day.timeEstimate}</div>
       {c.on && s.providerLimits && <div class="banner caution" data-testid="provider-limits"><span><strong>My provider's limits:</strong> {s.providerLimits}</span></div>}

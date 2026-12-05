@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { route, navigate } from '@/router';
-import { program, getDay } from '@/data/program';
+import { program, getDay, planLength } from '@/data/program';
 import type { Session as SessionT, TimerPreset } from '@/data/schema';
 import { resolveSession, overrideData } from '@/lib/prenatal';
 import { buildPreset, tabataMoves, superSlowOptions, type PresetOptions } from '@/lib/presets';
@@ -48,7 +48,7 @@ export function Session() {
   }
 
   const { session, original } = resolved;
-  const dayObj = day >= 1 && day <= 14 ? getDay(day) : getDay(1);
+  const dayObj = day >= 1 && day <= planLength.value ? getDay(day) : getDay(1);
   const week = dayObj.week;
   const b = block.value;
   const draft = (res: { startedAt: string; endedAt: string; completed: boolean }, data: Record<string, unknown>): SessionLog => ({
@@ -116,7 +116,7 @@ function IntervalSession({ session, original, week, variant, target, preStartNot
   const preset = session.timerPreset;
   const day = dayN.value ?? 1;
   const rotation = week === 1 ? program.tabataRotation.w1 : program.tabataRotation.w2;
-  const dayObj = day >= 1 && day <= 14 ? getDay(day) : null;
+  const dayObj = day >= 1 && day <= planLength.value ? getDay(day) : null;
   const dayIdx = dayObj ? [3, 5].indexOf(dayObj.day) : -1;
   const defaultMove = variant ?? (dayIdx >= 0 ? rotation[dayIdx] : rotation[0]) ?? 'bike';
   const allowedMoves = tabataMoves(c);

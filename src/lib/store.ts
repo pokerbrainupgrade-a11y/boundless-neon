@@ -1,4 +1,5 @@
-import { signal, computed } from '@preact/signals';
+import { signal, computed, effect } from '@preact/signals';
+import { planLength, setPlanLength, CYCLE_DAYS } from '@/data/program';
 import { db, requestPersistentStorage, type Block, type SessionLog, type HabitLog, type Vital } from './db';
 import { settings, loadSettings } from './settings';
 import { phxDate, phxHour, dayIndex, dateForDay } from './time';
@@ -15,9 +16,16 @@ export const booted = signal(false);
 export const persisted = signal<boolean | null>(null);
 
 export const ctx = computed(() => prenatalContext(settings.value, todayYmd.value));
-/** Program day for today: 0 before start, 1..14 in block, >14 after. null with no block. */
+/** Program day for today: 0 before start, 1..plan length in the season, beyond it after. null with no block. */
 export const dayN = computed(() => (block.value ? dayIndex(block.value.startDate, todayYmd.value, block.value.shift) : null));
-export const inBlock = computed(() => dayN.value !== null && dayN.value >= 1 && dayN.value <= 14);
+export const inBlock = computed(() => dayN.value !== null && dayN.value >= 1 && dayN.value <= planLength.value);
+
+/** Plan length follows the due date: the season runs from its start to the due date (one 14-day cycle without one). */
+export function planLengthFor(b: Pick<Block, 'startDate' | 'shift'> | null, dueDate: string | null | undefined): number {
+  if (!b || !dueDate) return CYCLE_DAYS;
+  return Math.max(CYCLE_DAYS, dayIndex(b.startDate, dueDate, b.shift));
+}
+effect(() => setPlanLength(planLengthFor(block.value, settings.value.dueDate)));
 
 function refreshToday() {
   const t = phxDate();

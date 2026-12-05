@@ -268,3 +268,10 @@ details.ex[open] > summary::after { content: '−'; }
 .supp-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); display: inline-block; }
 .supp-dot.done { background: var(--lime); border-color: var(--lime); }
 .today-supps { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; color: var(--text); }
+
+/* Schedule: month tabs and week headers */
+.month-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; }
+.month-tabs .btn { flex: none; min-width: 64px; scroll-snap-align: start; }
+.week-h { gap: 8px; flex-wrap: wrap; }
+.week-h h2 { margin: 0; }
+.sched .col[data-current-week] { scroll-margin-top: 12px; }
